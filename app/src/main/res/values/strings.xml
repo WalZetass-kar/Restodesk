@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">RestoDeks</string>
+    <string name="app_tagline">Meja Kasir, Dapur Real-Time &amp; Pemesanan Pelanggan</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">Dapur &amp; Meja dalam Satu Irama</string>
+    <string name="auth_subtitle">Kelola menu, pantau penjualan harian, dan sinkronkan pesanan pelanggan ke dapur secara real-time.</string>
+    <string name="auth_google_button">Masuk dengan Google</string>
+    <string name="auth_signing_in">Menghubungkan akun…</string>
+    <string name="auth_sign_out">Keluar Akun</string>
+
+    <!-- Modes -->
+    <string name="mode_admin">Admin &amp; Dapur</string>
+    <string name="mode_customer">Pelanggan</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dasbor</string>
+    <string name="nav_kitchen">Dapur</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_order_menu">Pesan</string>
+    <string name="nav_my_orders">Pesanan</string>
+
+    <!-- Dashboard -->
+    <string name="dash_today_sales">Penjualan Hari Ini</string>
+    <string name="dash_total_revenue">Total Pendapatan</string>
+    <string name="dash_incoming_orders">Pesanan Masuk</string>
+    <string name="dash_processing_orders">Sedang Diproses</string>
+    <string name="dash_completed_orders">Pesanan Selesai</string>
+    <string name="dash_daily_analytics">Analitik Penjualan Harian</string>
+
+    <!-- Menu -->
+    <string name="menu_add">Tambah Menu</string>
+    <string name="menu_edit">Edit Menu</string>
+    <string name="menu_delete">Hapus Menu</string>
+    <string name="menu_available">Tersedia</string>
+    <string name="menu_sold_out">Habis</string>
+    <string name="menu_upload_photo">Unggah Foto</string>
+
+    <!-- Order -->
+    <string name="order_dine_in">Makan di Tempat</string>
+    <string name="order_takeaway">Bawa Pulang</string>
+    <string name="order_cash_payment">Pembayaran Tunai</string>
+    <string name="order_confirm">Konfirmasi Pesanan</string>
+    <string name="order_status_pending">Menunggu</string>
+    <string name="order_status_processing">Diproses</string>
+    <string name="order_status_completed">Selesai</string>
+    <string name="order_status_cancelled">Dibatalkan</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Sinkronisasi Dapur &amp; Pesanan</string>
+    <string name="notif_channel_desc">Notifikasi real-time pesanan masuk dan perubahan status dapur RestoDeks.</string>
+    <string name="notif_title">Notifikasi Real-Time</string>
+</resources>

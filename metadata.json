@@ -1,0 +1,6 @@
+{
+  "name": "RestoDeks",
+  "description": "Aplikasi manajemen restoran, menu makanan & minuman, pemesanan pelanggan dine-in/takeaway, sinkronisasi dapur real-time, riwayat pesanan, dan analitik penjualan harian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

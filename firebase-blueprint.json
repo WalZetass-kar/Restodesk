@@ -1,0 +1,334 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private registered customer or staff profile isolated per UID. Role authorization is never stored here.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name provided during registration or Google profile."
+        },
+        "email": {
+          "type": "string",
+          "description": "Private user email address isolated to owner reads."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional customer contact phone number for order pickup."
+        },
+        "defaultOrderType": {
+          "type": "string",
+          "enum": ["DINE_IN", "TAKEAWAY"],
+          "description": "Customer preferred default order type."
+        },
+        "registered": {
+          "type": "boolean",
+          "description": "True once the customer has completed registration details."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "phone", "defaultOrderType", "registered", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted restaurant administrator registry. Only readable by self/admin and writable only by existing admin.",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Optional staff role label."
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      }
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Official restaurant storefront managed exclusively by Admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase UID of the restaurant admin."
+        },
+        "name": {
+          "type": "string",
+          "description": "Restaurant brand name."
+        },
+        "tagline": {
+          "type": "string",
+          "description": "Short culinary tagline."
+        },
+        "open": {
+          "type": "boolean",
+          "description": "Whether the restaurant is currently accepting orders."
+        },
+        "publicListing": {
+          "type": "boolean",
+          "description": "Whether customers can read this storefront."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["ownerId", "name", "tagline", "open", "publicListing", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Food, beverage, snack, or combo package item managed exclusively by Admin and read by Customers.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase UID of the admin who created this menu item."
+        },
+        "storeId": {
+          "type": "string",
+          "description": "Store identifier (restodeks_main)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the menu item."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short culinary description."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MAKANAN", "MINUMAN", "CEMILAN", "PAKET"],
+          "description": "Menu category."
+        },
+        "price": {
+          "type": "integer",
+          "description": "Selling price in IDR."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "True when in stock (Tersedia), false when sold out (Habis)."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "True when visible on the customer storefront."
+        },
+        "photoPreset": {
+          "type": "string",
+          "description": "Bundled drawable preset key."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Optional compressed JPEG base64 thumbnail uploaded via Android Photo Picker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["ownerId", "storeId", "name", "description", "category", "price", "available", "published", "photoPreset", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer dine-in or takeaway order placed by Pembeli and fulfilled exclusively by Admin/Kitchen.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "description": "Readable order code such as RD-1042."
+        },
+        "storeId": {
+          "type": "string",
+          "description": "Target restaurant store ID."
+        },
+        "storeOwnerId": {
+          "type": "string",
+          "description": "Admin UID or storefront identifier."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "UID of the customer who placed the order."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer display name for kitchen ticket."
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Optional customer phone for pickup confirmation."
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["DINE_IN", "TAKEAWAY"],
+          "description": "Makan di tempat (DINE_IN) or dibawa pulang (TAKEAWAY)."
+        },
+        "tableNumber": {
+          "type": "string",
+          "description": "Table number for dine-in orders."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Special kitchen notes such as tidak pedas."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["CASH"],
+          "description": "Cash payment method (Tunai)."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["UNPAID", "PAID"],
+          "description": "Payment collection state."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "PROCESSING", "COMPLETED", "CANCELLED"],
+          "description": "Order fulfillment status."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered line items (max 50)."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total quantity of items in this order."
+        },
+        "totalAmount": {
+          "type": "integer",
+          "description": "Total order price in IDR."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local YYYY-MM-DD date string for daily sales analytics."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "orderCode", "storeId", "storeOwnerId", "customerId", "customerName", "customerPhone",
+        "orderType", "tableNumber", "notes", "paymentMethod", "paymentStatus",
+        "status", "items", "itemCount", "totalAmount", "dateKey", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderNotification": {
+      "title": "OrderNotification",
+      "description": "Real-time notification event routed to ADMIN_INBOX or customer UID.",
+      "type": "object",
+      "properties": {
+        "recipientId": {
+          "type": "string",
+          "description": "Customer UID or ADMIN_INBOX for kitchen staff."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID of the user triggering this notification."
+        },
+        "storeId": {
+          "type": "string",
+          "description": "Store identifier."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Document ID of the associated order."
+        },
+        "orderCode": {
+          "type": "string",
+          "description": "Readable order code."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short notification headline."
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed notification body."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["NEW_ORDER", "STATUS_PROCESSING", "STATUS_COMPLETED", "STATUS_CANCELLED"],
+          "description": "Notification event category."
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Whether the recipient has read this notification."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "recipientId", "senderId", "storeId", "orderId", "orderCode",
+        "title", "message", "eventType", "read", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer/staff profiles isolated per authenticated UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted restaurant administrator registry."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Official restaurant storefront managed exclusively by Admin."
+    },
+    "/menu_items/{menuItemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant menu catalog writable only by Admin and readable by signed-in Customers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders synchronized in real time with the Admin/Kitchen desk."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/OrderNotification" },
+      "description": "Real-time notifications routed between ADMIN_INBOX and customer UIDs."
+    }
+  }
+}
